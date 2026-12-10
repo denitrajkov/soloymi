@@ -18,11 +18,12 @@ import {
  * (JPG or WebP, ~1600px wide) and update the `src` here. Keep the alt text descriptive.
  */
 export const images = {
-  hero: { src: "/images/hero-truck.svg", alt: "SOLOYMI INC truck on the highway", width: 1600, height: 1200 },
-  about: { src: "/images/about-story.svg", alt: "The SOLOYMI INC team and fleet", width: 1200, height: 900 },
-  drivers: { src: "/images/drivers.svg", alt: "SOLOYMI INC driver with truck", width: 1200, height: 900 },
-  safety: { src: "/images/safety.svg", alt: "Pre-trip truck inspection", width: 1200, height: 900 },
-  services: { src: "/images/services.svg", alt: "SOLOYMI INC truck hauling freight", width: 1200, height: 900 },
+  // Stock photos from Unsplash (free under the Unsplash License). Replace with your own fleet photos when available.
+  hero: { src: "/images/hero-truck.webp", alt: "Semi truck with headlights on, driving down the highway at dusk", width: 1600, height: 1200 },
+  about: { src: "/images/about-story.webp", alt: "Dry van trucks on an open highway through the mountains", width: 1200, height: 900 },
+  drivers: { src: "/images/drivers.webp", alt: "Truck driver leaning out of the cab window talking with a yard worker", width: 1200, height: 900 },
+  safety: { src: "/images/safety.webp", alt: "Semi truck with the hood open for an engine inspection", width: 1200, height: 900 },
+  services: { src: "/images/services.webp", alt: "Semi truck hauling a dry van trailer on a mountain highway", width: 1200, height: 900 },
   coverage: { src: "/images/coverage-map.svg", alt: "Map of the SOLOYMI INC service area", width: 1200, height: 760 },
 } as const;
 
