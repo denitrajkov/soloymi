@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Brand colors taken from the SOLOYMI INC logo */
+@theme {
+  --color-brand: #7ac143; /* primary green: buttons, highlights, icons */
+  --color-brand-dark: #5e9e2f; /* hover / pressed */
+  --color-brand-ink: #4a7f24; /* green for small text on light backgrounds (WCAG AA) */
+  --color-charcoal: #2e2e2e; /* text, header accents, dark sections, footer */
+  --color-graphite: #4a4a4a; /* secondary text, lines */
+  --color-mist: #f5f6f4; /* light section background */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold uppercase tracking-wide text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-dark;
+  }
+  /* Offset anchor targets for the sticky header */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Diagonal speed-line texture for dark sections */
+.speed-texture {
+  background-image: repeating-linear-gradient(
+    -12deg,
+    rgb(255 255 255 / 0.035) 0 2px,
+    transparent 2px 22px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

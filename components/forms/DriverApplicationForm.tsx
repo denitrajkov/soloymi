@@ -1,0 +1,31 @@
+"use client";
+
+import { CDL_EXPERIENCE, US_STATES } from "@/lib/forms";
+import { Checkbox, SelectField, SmartForm, TextArea, TextField } from "./FormKit";
+
+export default function DriverApplicationForm() {
+  return (
+    <SmartForm
+      type="driver"
+      submitLabel="Submit Application"
+      successTitle="Application received"
+      successText="Thanks for your interest in driving with SOLOYMI INC. A member of our recruiting team will review your information and contact you."
+    >
+      <TextField name="name" label="Full name" autoComplete="name" full />
+      <TextField name="phone" label="Phone" type="tel" autoComplete="tel" placeholder="(555) 555-0123" />
+      <TextField name="email" label="Email" type="email" autoComplete="email" />
+      <SelectField name="cdlYears" label="CDL-A experience" options={CDL_EXPERIENCE} />
+      <SelectField name="state" label="State you live in" options={US_STATES} />
+      <TextArea
+        name="message"
+        label="Message"
+        rows={4}
+        placeholder="Tell us about your driving experience, endorsements, and what you're looking for."
+      />
+      <Checkbox name="consent">
+        I agree that SOLOYMI INC may contact me by phone, text, or email about driving opportunities. This is a
+        pre-application; a full DOT-compliant application will be required.
+      </Checkbox>
+    </SmartForm>
+  );
+}

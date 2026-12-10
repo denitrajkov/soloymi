@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3A"/><stop offset="1" stop-color="#242424"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#g)"/>
+<path d="M-120 360 L720 135 L720 141 Z" fill="#7AC143" opacity="0.05"/><path d="M-120 441 L720 216 L720 222 Z" fill="#7AC143" opacity="0.08"/><path d="M-120 522 L720 297 L720 303 Z" fill="#7AC143" opacity="0.11"/><path d="M-120 603 L720 378 L720 384 Z" fill="#7AC143" opacity="0.05"/><path d="M-120 684 L720 459 L720 465 Z" fill="#7AC143" opacity="0.08"/><path d="M-120 765 L720 540 L720 546 Z" fill="#7AC143" opacity="0.11"/><path d="M-120 846 L720 621 L720 627 Z" fill="#7AC143" opacity="0.05"/><path d="M-120 927 L720 702 L720 708 Z" fill="#7AC143" opacity="0.08"/><path d="M-120 1008 L720 783 L720 789 Z" fill="#7AC143" opacity="0.11"/>
+<g transform="translate(660 450) scale(2.6) translate(-365 -100)" opacity="0.28">
+<path fill="#FFFFFF" d="M240 64 L292 50 L292 61 Z"/><path fill="#FFFFFF" d="M254 84 L292 72 L292 82 Z"/><path fill="#FFFFFF" d="M268 104 L292 94 L292 103 Z"/><path fill="#FFFFFF" d="M283 50 h9 v86 h-9 Z"/><path fill="#FFFFFF" d="M252 179 L486 172 L486 181 L252 188 Z"/><path fill="#FFFFFF" d="M357 92 Q357.5 89 360.5 89 L382.5 87.3 Q385.6 87 386.2 90 L388.6 104 Q389.1 107.2 386 107.2 L359.2 107.2 Q356 107.2 356 104 Z"/>
+<path d="M288 26 C318 14 362 14 382 38 C390 47 394 56 395 64 C404 69 406 82 398 90 C400 98 410 102 424 104 L458 110 C476 114 486 128 486 146 L486 158 C486 164 480 166 480 171 L480 176" fill="none" stroke="#7AC143" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="48" y="855" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#FFFFFF" opacity="0.55" letter-spacing="1">PLACEHOLDER IMAGE · replace /public/images/drivers.svg (driver / truck photo)</text>
+</svg>

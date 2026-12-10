@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3A"/><stop offset="1" stop-color="#242424"/></linearGradient></defs>
+<rect width="1600" height="1200" fill="url(#g)"/>
+<path d="M-160 480 L960 180 L960 186 Z" fill="#7AC143" opacity="0.05"/><path d="M-160 588 L960 288 L960 294 Z" fill="#7AC143" opacity="0.08"/><path d="M-160 696 L960 396 L960 402 Z" fill="#7AC143" opacity="0.11"/><path d="M-160 804 L960 504 L960 510 Z" fill="#7AC143" opacity="0.05"/><path d="M-160 912 L960 612 L960 618 Z" fill="#7AC143" opacity="0.08"/><path d="M-160 1020 L960 720 L960 726 Z" fill="#7AC143" opacity="0.11"/><path d="M-160 1128 L960 828 L960 834 Z" fill="#7AC143" opacity="0.05"/><path d="M-160 1236 L960 936 L960 942 Z" fill="#7AC143" opacity="0.08"/><path d="M-160 1344 L960 1044 L960 1050 Z" fill="#7AC143" opacity="0.11"/>
+<g transform="translate(880.0000000000001 600) scale(3.6) translate(-365 -100)" opacity="0.28">
+<path fill="#FFFFFF" d="M240 64 L292 50 L292 61 Z"/><path fill="#FFFFFF" d="M254 84 L292 72 L292 82 Z"/><path fill="#FFFFFF" d="M268 104 L292 94 L292 103 Z"/><path fill="#FFFFFF" d="M283 50 h9 v86 h-9 Z"/><path fill="#FFFFFF" d="M252 179 L486 172 L486 181 L252 188 Z"/><path fill="#FFFFFF" d="M357 92 Q357.5 89 360.5 89 L382.5 87.3 Q385.6 87 386.2 90 L388.6 104 Q389.1 107.2 386 107.2 L359.2 107.2 Q356 107.2 356 104 Z"/>
+<path d="M288 26 C318 14 362 14 382 38 C390 47 394 56 395 64 C404 69 406 82 398 90 C400 98 410 102 424 104 L458 110 C476 114 486 128 486 146 L486 158 C486 164 480 166 480 171 L480 176" fill="none" stroke="#7AC143" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="64" y="1140" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" opacity="0.55" letter-spacing="1">PLACEHOLDER IMAGE · replace /public/images/hero-truck.svg with a photo of your truck</text>
+</svg>
