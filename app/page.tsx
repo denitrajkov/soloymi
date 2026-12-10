@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SpeedLines from "@/components/SpeedLines";
-import { ContactCta, DriverBanner, FactStrip, FramedImage, Testimonials } from "@/components/sections";
+import { ContactCta, DriverBanner, FactStrip, Testimonials } from "@/components/sections";
 import { ButtonLink, Container, Eyebrow, PlaceholderNote, SectionHeading } from "@/components/ui";
-import { images, services, whyUs } from "@/lib/content";
+import { homeHeroImage, images, services, whyUs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -21,10 +21,22 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="speed-texture relative overflow-hidden bg-charcoal text-white">
+        <Image
+          src={homeHeroImage.src}
+          alt={homeHeroImage.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[70%_center]"
+        />
+        <div
+          className="absolute inset-0 bg-linear-to-b from-charcoal/55 to-charcoal/85 md:bg-linear-to-r md:from-charcoal md:via-charcoal/80 md:to-charcoal/20"
+          aria-hidden
+        />
         <SpeedLines className="pointer-events-none absolute -bottom-6 -left-24 h-64 w-[52rem] text-brand/10" />
         <div className="absolute inset-x-0 bottom-0 h-1.5 bg-brand" aria-hidden />
-        <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-          <div>
+        <Container className="relative py-16 sm:py-20 lg:py-32">
+          <div className="max-w-2xl">
             <Reveal>
               <Eyebrow light>Truckload carrier · {site.coverageArea}</Eyebrow>
             </Reveal>
@@ -62,9 +74,6 @@ export default function HomePage() {
               </ul>
             </Reveal>
           </div>
-          <Reveal delay={200}>
-            <FramedImage image={images.hero} priority />
-          </Reveal>
         </Container>
       </section>
 

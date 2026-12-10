@@ -76,9 +76,15 @@ export const pageHeroImages = {
     alt: "Truck headlights on a dark road at night",
   },
   contact: {
-    src: "/images/hero-contact.webp",
-    alt: "Semi trailers silhouetted against an orange sunset",
+    src: "/images/hero-contact-truck.webp",
+    alt: "White semi truck with a refrigerated trailer parked by the road",
   },
+} as const;
+
+/** Background photo for the home page hero (1920×1000). */
+export const homeHeroImage = {
+  src: "/images/hero-home.webp",
+  alt: "Semi truck with headlights on, driving down the highway at dusk",
 } as const;
 
 export type Service = {
