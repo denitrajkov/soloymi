@@ -87,10 +87,10 @@ export default function Footer() {
               </li>
             </ul>
             <Link
-              href="/contact#quote"
+              href="/drivers#apply"
               className="mt-6 inline-flex rounded-md bg-brand px-5 py-2.5 font-display text-sm font-semibold tracking-wider text-charcoal uppercase transition-colors hover:bg-brand-dark hover:text-white"
             >
-              Get a Quote
+              Become a Driver
             </Link>
           </div>
         </div>

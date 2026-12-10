@@ -32,7 +32,7 @@ type Rule = {
   label: string;
   required?: boolean;
   max?: number;
-  kind?: "email" | "phone" | "number" | "date" | "state" | "checkbox";
+  kind?: "email" | "phone" | "number" | "date" | "state" | "checkbox" | "file";
   oneOf?: readonly string[];
 };
 
@@ -52,14 +52,28 @@ const quoteRules: Record<string, Rule> = {
 };
 
 const driverRules: Record<string, Rule> = {
-  name: { label: "Full name", required: true, max: 100 },
+  firstName: { label: "First name", required: true, max: 60 },
+  lastName: { label: "Last name", required: true, max: 60 },
   phone: { label: "Phone", required: true, kind: "phone" },
   email: { label: "Email", required: true, kind: "email", max: 160 },
-  cdlYears: { label: "CDL-A experience", required: true, oneOf: CDL_EXPERIENCE },
-  state: { label: "State", required: true, kind: "state" },
-  message: { label: "Message", max: 2000 },
+  cdlYears: { label: "Driving experience", required: true, oneOf: CDL_EXPERIENCE },
+  cdlFile: { label: "CDL", required: true, kind: "file" },
   consent: { label: "Consent", required: true, kind: "checkbox" },
 };
+
+/**
+ * CDL upload limits. Vercel rejects request bodies over 4.5 MB, so keep the file under that.
+ * For a file input, the form value checked by validateField is "name|size|type".
+ */
+export const CDL_FILE = {
+  maxBytes: 4 * 1024 * 1024,
+  types: ["application/pdf", "image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"],
+  accept: ".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*",
+} as const;
+
+export function fileValue(file: File | null | undefined): string {
+  return file && file.size > 0 ? `${file.name}|${file.size}|${file.type}` : "";
+}
 
 export const formRules: Record<FormType, Record<string, Rule>> = {
   quote: quoteRules,
@@ -72,6 +86,16 @@ export function validateField(rule: Rule, raw: string | undefined): string | nul
   const value = (raw ?? "").trim();
   if (rule.kind === "checkbox") {
     return rule.required && value !== "on" && value !== "true" ? "Please check this box to continue." : null;
+  }
+  if (rule.kind === "file") {
+    if (!value) return rule.required ? `Please attach a photo or PDF of your ${rule.label}.` : null;
+    const [, size, type] = value.split("|");
+    const name = value.split("|")[0].toLowerCase();
+    const okType =
+      (CDL_FILE.types as readonly string[]).includes(type) || /\.(pdf|jpe?g|png|webp|heic|heif)$/.test(name);
+    if (!okType) return "Upload a PDF or an image (JPG, PNG, HEIC).";
+    if (Number(size) > CDL_FILE.maxBytes) return "The file is too large. Please keep it under 4 MB.";
+    return null;
   }
   if (!value) return rule.required ? `${rule.label} is required.` : null;
   if (rule.max && value.length > rule.max) return `${rule.label} must be ${rule.max} characters or fewer.`;

@@ -1,7 +1,7 @@
 "use client";
 
-import { CDL_EXPERIENCE, US_STATES } from "@/lib/forms";
-import { Checkbox, SelectField, SmartForm, TextArea, TextField } from "./FormKit";
+import { CDL_EXPERIENCE } from "@/lib/forms";
+import { Checkbox, FileField, SelectField, SmartForm, TextField } from "./FormKit";
 
 export default function DriverApplicationForm() {
   return (
@@ -11,16 +11,16 @@ export default function DriverApplicationForm() {
       successTitle="Application received"
       successText="Thanks for your interest in driving with SOLOYMI INC. A member of our recruiting team will review your information and contact you."
     >
-      <TextField name="name" label="Full name" autoComplete="name" full />
+      <TextField name="firstName" label="First name" autoComplete="given-name" />
+      <TextField name="lastName" label="Last name" autoComplete="family-name" />
       <TextField name="phone" label="Phone" type="tel" autoComplete="tel" placeholder="(555) 555-0123" />
       <TextField name="email" label="Email" type="email" autoComplete="email" />
-      <SelectField name="cdlYears" label="CDL-A experience" options={CDL_EXPERIENCE} />
-      <SelectField name="state" label="State you live in" options={US_STATES} />
-      <TextArea
-        name="message"
-        label="Message"
-        rows={4}
-        placeholder="Tell us about your driving experience, endorsements, and what you're looking for."
+      <SelectField name="cdlYears" label="Driving experience" options={CDL_EXPERIENCE} full />
+      <FileField
+        name="cdlFile"
+        label="CDL (photo or PDF)"
+        hint="A clear photo of the front of your CDL works. PDF, JPG, PNG or HEIC, up to 4 MB."
+        full
       />
       <Checkbox name="consent">
         I agree that SOLOYMI INC may contact me by phone, text, or email about driving opportunities. This is a

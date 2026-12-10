@@ -43,11 +43,11 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={240} className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact#quote">
-                Get a Quote <ArrowRight className="size-5" aria-hidden />
+              <ButtonLink href="/drivers#apply">
+                Become a Driver <ArrowRight className="size-5" aria-hidden />
               </ButtonLink>
-              <ButtonLink href="/drivers" variant="outline-light">
-                Drive With Us
+              <ButtonLink href="/services" variant="outline-light">
+                Our Services
               </ButtonLink>
             </Reveal>
             <Reveal delay={320}>

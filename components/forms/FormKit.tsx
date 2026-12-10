@@ -1,8 +1,8 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Paperclip, Send } from "lucide-react";
 import { createContext, useContext, useId, useRef, useState } from "react";
-import { formRules, validateField, validateForm, type FormErrors, type FormType } from "@/lib/forms";
+import { CDL_FILE, fileValue, formRules, validateField, validateForm, type FormErrors, type FormType } from "@/lib/forms";
 
 type Ctx = { type: FormType; errors: FormErrors; validateOne: (name: string, value: string) => void };
 const FormContext = createContext<Ctx | null>(null);
@@ -49,8 +49,9 @@ export function SmartForm({
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const formData = new FormData(form);
     const values = Object.fromEntries(
-      Array.from(new FormData(form).entries()).map(([k, v]) => [k, String(v)]),
+      Array.from(formData.entries()).map(([k, v]) => [k, typeof v === "string" ? v : fileValue(v)]),
     );
 
     const found = validateForm(type, values);
@@ -64,11 +65,9 @@ export function SmartForm({
     setStatus("submitting");
     setServerMessage("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type, ...values }),
-      });
+      // Sent as multipart form data so file uploads (CDL) travel with the other fields
+      formData.set("type", type);
+      const res = await fetch("/api/contact", { method: "POST", body: formData });
       const data = (await res.json().catch(() => ({}))) as { errors?: FormErrors; message?: string };
       if (!res.ok) {
         if (data.errors) setErrors(data.errors);
@@ -292,6 +291,52 @@ export function TextArea({
     <div className="sm:col-span-2">
       <Label htmlFor={f.id} label={label} required={f.required} />
       <textarea {...f.inputProps} rows={rows} placeholder={placeholder} className={f.className} />
+      <FieldError id={f.errorId} error={f.error} />
+    </div>
+  );
+}
+
+/** File upload (e.g. CDL photo or PDF). Validated as soon as a file is picked. */
+export function FileField({ name, label, hint, full }: { name: string; label: string; hint?: string } & Span) {
+  const f = useField(name);
+  const { validateOne } = useFormCtx();
+  const [fileName, setFileName] = useState("");
+  const hintId = `${f.id}-hint`;
+  return (
+    <div className={full ? "sm:col-span-2" : undefined}>
+      <Label htmlFor={f.id} label={label} required={f.required} />
+      <label
+        htmlFor={f.id}
+        className={`mt-1.5 flex cursor-pointer items-center gap-3 rounded-md border-2 border-dashed bg-white px-4 py-4 text-base transition-colors hover:border-brand-dark focus-within:border-brand-dark focus-within:ring-2 focus-within:ring-brand/40 ${
+          f.error ? "border-red-600" : "border-black/20"
+        }`}
+      >
+        <Paperclip className="size-5 shrink-0 text-brand-dark" aria-hidden />
+        <span className={`min-w-0 flex-1 truncate ${fileName ? "text-charcoal" : "text-graphite/70"}`}>
+          {fileName || "Choose a photo or PDF…"}
+        </span>
+        <span className="shrink-0 rounded bg-charcoal px-3 py-1.5 text-sm font-semibold text-white">Browse</span>
+        <input
+          id={f.id}
+          name={name}
+          type="file"
+          accept={CDL_FILE.accept}
+          required={f.required}
+          aria-invalid={f.error ? true : undefined}
+          aria-describedby={[hint ? hintId : "", f.error ? f.errorId : ""].filter(Boolean).join(" ") || undefined}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            setFileName(file?.name ?? "");
+            validateOne(name, fileValue(file));
+          }}
+          className="sr-only"
+        />
+      </label>
+      {hint && (
+        <p id={hintId} className="mt-1.5 text-sm text-graphite">
+          {hint}
+        </p>
+      )}
       <FieldError id={f.errorId} error={f.error} />
     </div>
   );

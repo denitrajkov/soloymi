@@ -79,10 +79,10 @@ export default function Header() {
             {site.phone}
           </a>
           <Link
-            href="/contact#quote"
+            href="/drivers#apply"
             className="hidden rounded-md bg-brand px-5 py-2.5 font-display text-[15px] font-semibold tracking-wider text-charcoal uppercase shadow-sm transition-colors hover:bg-brand-dark hover:text-white sm:inline-flex"
           >
-            Get a Quote
+            Become a Driver
           </Link>
           <a
             href={site.phoneHref}
@@ -129,10 +129,10 @@ export default function Header() {
           </ul>
           <div className="mt-8 grid gap-3">
             <Link
-              href="/contact#quote"
+              href="/drivers#apply"
               className="rounded-md bg-brand px-5 py-3.5 text-center font-display text-lg font-semibold tracking-wider text-charcoal uppercase"
             >
-              Get a Quote
+              Become a Driver
             </Link>
             <a
               href={site.phoneHref}

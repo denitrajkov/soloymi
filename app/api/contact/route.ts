@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { formRules, validateForm, type FormType, type FormValues } from "@/lib/forms";
+import { fileValue, formRules, validateForm, type FormType, type FormValues } from "@/lib/forms";
 
 /**
- * Receives the quote request and driver application forms.
+ * Receives the quote request and driver application forms (multipart form data).
+ * The driver application includes a CDL photo or PDF in the `cdlFile` field.
  *
  * TODO: connect email delivery. For example, with Resend (https://resend.com):
  *   1. npm install resend
@@ -15,32 +16,42 @@ import { formRules, validateForm, type FormType, type FormValues } from "@/lib/f
  *          replyTo: values.email,
  *          subject,
  *          text: body,
+ *          attachments: attachment
+ *            ? [{ filename: attachment.name, content: Buffer.from(await attachment.arrayBuffer()) }]
+ *            : undefined,
  *        });
- * Until then, submissions are only logged on the server (visible in Vercel → Logs).
+ * Until then, submissions are only logged on the server (visible in Vercel → Logs) and the
+ * CDL file is NOT stored anywhere.
  */
 export async function POST(request: Request) {
-  let payload: Record<string, unknown>;
+  let data: FormData;
   try {
-    payload = await request.json();
+    data = await request.formData();
   } catch {
     return NextResponse.json({ message: "Invalid request." }, { status: 400 });
   }
 
-  const type = payload.type as FormType;
+  const type = data.get("type") as FormType;
   if (type !== "quote" && type !== "driver") {
     return NextResponse.json({ message: "Unknown form." }, { status: 400 });
   }
 
   // Honeypot: pretend success so bots don't retry
-  if (typeof payload.website === "string" && payload.website.trim() !== "") {
+  const website = data.get("website");
+  if (typeof website === "string" && website.trim() !== "") {
     return NextResponse.json({ ok: true });
   }
 
-  // Keep only known fields, as trimmed strings
+  // Keep only known fields: strings trimmed, files described as "name|size|type" for validation
   const values: FormValues = {};
+  let attachment: File | null = null;
   for (const name of Object.keys(formRules[type])) {
-    const v = payload[name];
-    values[name] = typeof v === "string" ? v.trim() : "";
+    const v = data.get(name);
+    if (typeof v === "string") values[name] = v.trim();
+    else if (v) {
+      values[name] = fileValue(v);
+      if (v.size > 0) attachment = v;
+    } else values[name] = "";
   }
 
   const errors = validateForm(type, values);
@@ -51,13 +62,17 @@ export async function POST(request: Request) {
   const subject =
     type === "quote"
       ? `Quote request: ${values.pickupCity}, ${values.pickupState} → ${values.deliveryCity}, ${values.deliveryState}`
-      : `Driver application: ${values.name} (${values.state})`;
+      : `Driver application: ${values.firstName} ${values.lastName}`;
   const body = Object.entries(values)
-    .map(([k, v]) => `${formRules[type][k].label}: ${v || "-"}`)
+    .map(([k, v]) => {
+      const label = formRules[type][k].label;
+      if (formRules[type][k].kind === "file") return `${label}: ${v ? `attached (${v.split("|")[0]})` : "-"}`;
+      return `${label}: ${v || "-"}`;
+    })
     .join("\n");
 
   // TODO: replace with real email sending (see comment above)
-  console.log(`[contact] ${subject}\n${body}`);
+  console.log(`[contact] ${subject}\n${body}${attachment ? `\n(attachment: ${attachment.size} bytes)` : ""}`);
 
   return NextResponse.json({ ok: true });
 }
