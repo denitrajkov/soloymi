@@ -2,7 +2,7 @@ import { ArrowRight, Handshake, MessageSquare, ShieldCheck, Target, Timer } from
 import Reveal from "@/components/Reveal";
 import { ContactCta, DriverBanner, FactStrip, FramedImage } from "@/components/sections";
 import { ButtonLink, Container, PageHero, PlaceholderNote, SectionHeading } from "@/components/ui";
-import { images } from "@/lib/content";
+import { images, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -40,6 +40,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        image={pageHeroImages.about}
         eyebrow="About Us"
         title={<>Built on hard work and a promise kept</>}
         intro={`${site.name} is a trucking company serving shippers and brokers across ${site.coverageArea}. We keep it simple: move freight safely, deliver on time, and communicate every step of the way.`}
@@ -52,17 +53,17 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our Story" title="From the first load to today" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-graphite">
               <p>
-                {site.name} was founded in {site.yearFounded} by [FOUNDER NAME(S)]. [Add 2–3 sentences about how and why the
-                company started: the founder&apos;s background in trucking, the first truck, and what you set out to do
-                differently.]
+                {site.name} was founded in {site.yearFounded} by [FOUNDER NAME(S)]. [Add 2–3 sentences about how and why
+                the company started: the founder&apos;s background in trucking, the first truck, and what you set out to
+                do differently.]
               </p>
               <p>
                 Today we operate {site.fleetSize} trucks and serve customers across {site.coverageArea}. [Add a sentence
                 about the kinds of customers and freight you handle today.]
               </p>
               <p>
-                What hasn&apos;t changed is how we work: we answer the phone, we tell the truth about what&apos;s possible,
-                and we treat every load like it matters, because to our customers, it does.
+                What hasn&apos;t changed is how we work: we answer the phone, we tell the truth about what&apos;s
+                possible, and we treat every load like it matters, because to our customers, it does.
               </p>
             </div>
             <div className="mt-6">
@@ -104,7 +105,12 @@ export default function AboutPage() {
           />
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 90} className="relative overflow-hidden rounded-lg bg-white p-7 shadow-sm">
+              <Reveal
+                as="li"
+                key={v.title}
+                delay={i * 90}
+                className="relative overflow-hidden rounded-lg bg-white p-7 shadow-sm"
+              >
                 <span className="absolute inset-x-0 top-0 h-1 bg-brand" aria-hidden />
                 <v.icon className="size-9 text-brand-dark" aria-hidden />
                 <h3 className="mt-4 text-2xl">{v.title}</h3>

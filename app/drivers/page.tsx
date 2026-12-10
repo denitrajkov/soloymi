@@ -14,7 +14,7 @@ import DriverApplicationForm from "@/components/forms/DriverApplicationForm";
 import Reveal from "@/components/Reveal";
 import { FramedImage, Testimonials } from "@/components/sections";
 import { ButtonLink, Container, PageHero, PlaceholderNote, SectionHeading } from "@/components/ui";
-import { images } from "@/lib/content";
+import { images, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -26,12 +26,36 @@ export const metadata = pageMetadata({
 });
 
 const benefits = [
-  { icon: CircleDollarSign, title: "Competitive Pay", text: "[PAY STRUCTURE, e.g. cents per mile / percentage / weekly salary]. Paid [PAY FREQUENCY], with no surprises on your settlement." },
-  { icon: Home, title: "Home Time", text: "[HOME TIME POLICY, e.g. home every weekend / X days out, Y days home]. We plan around your time at home." },
-  { icon: Truck, title: "Well-Maintained Equipment", text: "[TRUCK MAKES / MODEL YEARS]. Preventive maintenance and quick repairs keep you rolling safely." },
-  { icon: CalendarClock, title: "Consistent Miles", text: "Steady freight and planned loads, so you can count on your weekly miles. [AVERAGE WEEKLY MILES, if you want to share it]." },
-  { icon: HeartPulse, title: "Benefits", text: "[BENEFITS OFFERED, e.g. health insurance, paid time off, referral bonus]. Remove or update this card to match your package." },
-  { icon: Users, title: "Respect & Support", text: "Dispatchers who pick up the phone, listen, and treat you like a professional, because you are." },
+  {
+    icon: CircleDollarSign,
+    title: "Competitive Pay",
+    text: "[PAY STRUCTURE, e.g. cents per mile / percentage / weekly salary]. Paid [PAY FREQUENCY], with no surprises on your settlement.",
+  },
+  {
+    icon: Home,
+    title: "Home Time",
+    text: "[HOME TIME POLICY, e.g. home every weekend / X days out, Y days home]. We plan around your time at home.",
+  },
+  {
+    icon: Truck,
+    title: "Well-Maintained Equipment",
+    text: "[TRUCK MAKES / MODEL YEARS]. Preventive maintenance and quick repairs keep you rolling safely.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Consistent Miles",
+    text: "Steady freight and planned loads, so you can count on your weekly miles. [AVERAGE WEEKLY MILES, if you want to share it].",
+  },
+  {
+    icon: HeartPulse,
+    title: "Benefits",
+    text: "[BENEFITS OFFERED, e.g. health insurance, paid time off, referral bonus]. Remove or update this card to match your package.",
+  },
+  {
+    icon: Users,
+    title: "Respect & Support",
+    text: "Dispatchers who pick up the phone, listen, and treat you like a professional, because you are.",
+  },
 ];
 
 const requirements = [
@@ -48,6 +72,7 @@ export default function DriversPage() {
   return (
     <>
       <PageHero
+        image={pageHeroImages.drivers}
         eyebrow="Careers · Now Hiring"
         title="Drive with SOLOYMI INC"
         intro="We're looking for safe, professional CDL-A drivers who take pride in their work. In return, you get honest pay, respect, and a team that has your back on the road."

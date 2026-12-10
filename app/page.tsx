@@ -1,12 +1,11 @@
 import { ArrowRight, CheckCircle2, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import HeroSlideshow from "@/components/HeroSlideshow";
 import Reveal from "@/components/Reveal";
 import SpeedLines from "@/components/SpeedLines";
-import { ContactCta, DriverBanner, FactStrip, Testimonials } from "@/components/sections";
+import { ContactCta, DriverBanner, FactStrip, FramedImage, Testimonials } from "@/components/sections";
 import { ButtonLink, Container, Eyebrow, PlaceholderNote, SectionHeading } from "@/components/ui";
-import { heroSlides, images, services, whyUs } from "@/lib/content";
+import { images, services, whyUs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -64,7 +63,7 @@ export default function HomePage() {
             </Reveal>
           </div>
           <Reveal delay={200}>
-            <HeroSlideshow slides={heroSlides} />
+            <FramedImage image={images.hero} priority />
           </Reveal>
         </Container>
       </section>

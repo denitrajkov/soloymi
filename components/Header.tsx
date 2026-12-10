@@ -37,16 +37,13 @@ export default function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
       <header
         className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow ${
-          scrolled
-            ? "border-black/5 shadow-md shadow-black/5"
-            : "border-transparent"
+          scrolled ? "border-black/5 shadow-md shadow-black/5" : "border-transparent"
         }`}
       >
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
@@ -103,11 +100,7 @@ export default function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               className="grid size-11 place-items-center rounded-md text-charcoal hover:bg-mist lg:hidden"
             >
-              {open ? (
-                <X className="size-6" aria-hidden />
-              ) : (
-                <Menu className="size-6" aria-hidden />
-              )}
+              {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
             </button>
           </div>
         </div>
@@ -132,9 +125,7 @@ export default function Header() {
                   }`}
                 >
                   {item.label}
-                  {isActive(item.href) && (
-                    <span className="h-0.5 w-6 bg-brand" aria-hidden />
-                  )}
+                  {isActive(item.href) && <span className="h-0.5 w-6 bg-brand" aria-hidden />}
                 </Link>
               </li>
             ))}

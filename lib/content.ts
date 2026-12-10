@@ -19,21 +19,67 @@ import {
  */
 export const images = {
   // Stock photos from Unsplash (free under the Unsplash License). Replace with your own fleet photos when available.
-  hero: { src: "/images/hero-truck.webp", alt: "Semi truck with headlights on, driving down the highway at dusk", width: 1600, height: 1200 },
-  about: { src: "/images/about-story.webp", alt: "Dry van trucks on an open highway through the mountains", width: 1200, height: 900 },
-  drivers: { src: "/images/drivers.webp", alt: "Truck driver leaning out of the cab window talking with a yard worker", width: 1200, height: 900 },
-  safety: { src: "/images/safety.webp", alt: "Semi truck with the hood open for an engine inspection", width: 1200, height: 900 },
-  services: { src: "/images/services.webp", alt: "Semi truck hauling a dry van trailer on a mountain highway", width: 1200, height: 900 },
-  coverage: { src: "/images/coverage-map.svg", alt: "Map of the SOLOYMI INC service area", width: 1200, height: 760 },
+  hero: {
+    src: "/images/hero-truck.webp",
+    alt: "Semi truck with headlights on, driving down the highway at dusk",
+    width: 1600,
+    height: 1200,
+  },
+  about: {
+    src: "/images/about-story.webp",
+    alt: "Dry van trucks on an open highway through the mountains",
+    width: 1200,
+    height: 900,
+  },
+  drivers: {
+    src: "/images/drivers.webp",
+    alt: "Truck driver leaning out of the cab window talking with a yard worker",
+    width: 1200,
+    height: 900,
+  },
+  safety: {
+    src: "/images/safety.webp",
+    alt: "Semi truck with the hood open for an engine inspection",
+    width: 1200,
+    height: 900,
+  },
+  services: {
+    src: "/images/services.webp",
+    alt: "Semi truck hauling a dry van trailer on a mountain highway",
+    width: 1200,
+    height: 900,
+  },
+  coverage: {
+    src: "/images/coverage-map.svg",
+    alt: "Map of the SOLOYMI INC service area",
+    width: 1200,
+    height: 760,
+  },
 } as const;
 
-/** Home page hero slideshow (first slide loads first). Same size as images.hero: 1600×1200. */
-export const heroSlides = [
-  images.hero,
-  { src: "/images/hero-2.webp", alt: "Dry van trailer on the highway at sunset", width: 1600, height: 1200 },
-  { src: "/images/hero-3.webp", alt: "Semi truck hauling a dry van trailer on a mountain highway", width: 1600, height: 1200 },
-  { src: "/images/hero-4.webp", alt: "Row of semi trucks parked at a truck stop", width: 1600, height: 1200 },
-] as const;
+/** Background photos for the hero banner at the top of each inner page (1920×800). */
+export const pageHeroImages = {
+  about: {
+    src: "/images/hero-about.webp",
+    alt: "Row of semi trucks parked at a truck stop",
+  },
+  services: {
+    src: "/images/hero-services.webp",
+    alt: "Semi truck hauling a dry van trailer on a mountain highway",
+  },
+  drivers: {
+    src: "/images/hero-drivers.webp",
+    alt: "Dry van trailer on the highway at sunset",
+  },
+  safety: {
+    src: "/images/hero-safety.webp",
+    alt: "Truck headlights on a dark road at night",
+  },
+  contact: {
+    src: "/images/hero-contact.webp",
+    alt: "Semi trailers silhouetted against an orange sunset",
+  },
+} as const;
 
 export type Service = {
   id: string;

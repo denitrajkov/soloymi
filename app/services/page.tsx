@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { ContactCta } from "@/components/sections";
 import { ButtonLink, Container, PageHero, SectionHeading } from "@/components/ui";
-import { services } from "@/lib/content";
+import { services, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -13,16 +13,29 @@ export const metadata = pageMetadata({
 });
 
 const steps = [
-  { title: "Request a quote", text: "Send us your lane, freight details, and dates. We'll reply with pricing and availability." },
-  { title: "Confirm & dispatch", text: "Once you book, we assign a driver and truck and confirm your pickup appointment." },
-  { title: "Track & update", text: "We keep you posted at pickup, in transit, and if anything changes along the way." },
-  { title: "Deliver & close", text: "Freight delivered, signed POD sent promptly, and paperwork kept simple." },
+  {
+    title: "Request a quote",
+    text: "Send us your lane, freight details, and dates. We'll reply with pricing and availability.",
+  },
+  {
+    title: "Confirm & dispatch",
+    text: "Once you book, we assign a driver and truck and confirm your pickup appointment.",
+  },
+  {
+    title: "Track & update",
+    text: "We keep you posted at pickup, in transit, and if anything changes along the way.",
+  },
+  {
+    title: "Deliver & close",
+    text: "Freight delivered, signed POD sent promptly, and paperwork kept simple.",
+  },
 ];
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
+        image={pageHeroImages.services}
         eyebrow="Services"
         title="Truckload services that keep your freight moving"
         intro="Whether it's one urgent load or a lane you run every week, we provide dependable capacity, professional drivers, and the communication you need to plan with confidence."
@@ -33,7 +46,10 @@ export default function ServicesPage() {
       </PageHero>
 
       {/* Quick nav */}
-      <nav aria-label="Services" className="sticky top-18 z-30 border-b border-black/5 bg-white/95 backdrop-blur lg:top-20">
+      <nav
+        aria-label="Services"
+        className="sticky top-18 z-30 border-b border-black/5 bg-white/95 backdrop-blur lg:top-20"
+      >
         <Container>
           <ul className="flex gap-1 overflow-x-auto py-3 text-sm">
             {services.map((s) => (

@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import QuoteForm from "@/components/forms/QuoteForm";
 import Reveal from "@/components/Reveal";
 import { Container, PageHero } from "@/components/ui";
+import { pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -23,6 +24,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        image={pageHeroImages.contact}
         eyebrow="Contact · Get a Quote"
         title="Let's move your freight"
         intro="Send us your shipment details and we'll get back to you with pricing and availability. Need an answer right now? Give us a call."

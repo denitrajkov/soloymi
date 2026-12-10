@@ -11,7 +11,7 @@ import {
 import Reveal from "@/components/Reveal";
 import { ContactCta, DriverBanner, FramedImage } from "@/components/sections";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
-import { images } from "@/lib/content";
+import { images, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -57,6 +57,7 @@ export default function SafetyPage() {
   return (
     <>
       <PageHero
+        image={pageHeroImages.safety}
         eyebrow="Safety"
         title="Safety isn't a slogan. It's how we operate."
         intro="Every load we haul shares the road with families, coworkers, and neighbors. That's why safety comes before speed, before convenience, and before any deadline."
@@ -103,7 +104,12 @@ export default function SafetyPage() {
           />
           <ul className="mt-12 grid gap-6 md:grid-cols-2">
             {compliance.map((c, i) => (
-              <Reveal as="li" key={c.title} delay={(i % 2) * 100} className="flex gap-5 rounded-lg bg-white p-7 shadow-sm">
+              <Reveal
+                as="li"
+                key={c.title}
+                delay={(i % 2) * 100}
+                className="flex gap-5 rounded-lg bg-white p-7 shadow-sm"
+              >
                 <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-charcoal text-brand">
                   <c.icon className="size-7" aria-hidden />
                 </span>

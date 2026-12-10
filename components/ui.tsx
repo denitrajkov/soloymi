@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SpeedLines from "./SpeedLines";
 
@@ -77,12 +78,12 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${center ? "mx-auto text-center [&>p:first-child]:justify-center" : ""}`}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
-      <h2 className={`mt-3 text-3xl leading-tight sm:text-4xl lg:text-[2.75rem] ${light ? "text-white" : "text-charcoal"}`}>
+      <h2
+        className={`mt-3 text-3xl leading-tight sm:text-4xl lg:text-[2.75rem] ${light ? "text-white" : "text-charcoal"}`}
+      >
         {title}
       </h2>
-      {intro && (
-        <p className={`mt-4 text-lg leading-relaxed ${light ? "text-white/75" : "text-graphite"}`}>{intro}</p>
-      )}
+      {intro && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-white/75" : "text-graphite"}`}>{intro}</p>}
     </div>
   );
 }
@@ -93,14 +94,26 @@ export function PageHero({
   title,
   intro,
   children,
+  image,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   intro: React.ReactNode;
   children?: React.ReactNode;
+  /** Optional background photo, darkened so the text stays readable. */
+  image?: { src: string; alt: string };
 }) {
   return (
     <section className="speed-texture relative overflow-hidden bg-charcoal text-white">
+      {image && (
+        <>
+          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover" />
+          <div
+            className="absolute inset-0 bg-linear-to-b from-charcoal/55 to-charcoal/85 md:bg-linear-to-r md:from-charcoal md:via-charcoal/85 md:to-charcoal/40"
+            aria-hidden
+          />
+        </>
+      )}
       <SpeedLines className="pointer-events-none absolute top-1/2 -right-24 h-56 w-[44rem] -translate-y-1/2 text-brand/15 max-md:hidden" />
       <div className="absolute inset-x-0 bottom-0 h-1.5 bg-brand" aria-hidden />
       <Container className="relative py-16 sm:py-20 lg:py-24">
