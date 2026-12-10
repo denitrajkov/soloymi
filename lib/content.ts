@@ -27,6 +27,14 @@ export const images = {
   coverage: { src: "/images/coverage-map.svg", alt: "Map of the SOLOYMI INC service area", width: 1200, height: 760 },
 } as const;
 
+/** Home page hero slideshow (first slide loads first). Same size as images.hero: 1600×1200. */
+export const heroSlides = [
+  images.hero,
+  { src: "/images/hero-2.webp", alt: "Dry van trailer on the highway at sunset", width: 1600, height: 1200 },
+  { src: "/images/hero-3.webp", alt: "Semi truck hauling a dry van trailer on a mountain highway", width: 1600, height: 1200 },
+  { src: "/images/hero-4.webp", alt: "Row of semi trucks parked at a truck stop", width: 1600, height: 1200 },
+] as const;
+
 export type Service = {
   id: string;
   name: string;
