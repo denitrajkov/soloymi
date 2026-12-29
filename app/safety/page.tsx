@@ -80,7 +80,7 @@ export default function SafetyPage() {
               </p>
             </div>
             <a
-              href={`https://safer.fmcsa.dot.gov/CompanySnapshot.aspx`}
+              href={`https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${site.usdotNumber}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-ink underline underline-offset-4 hover:text-charcoal"

@@ -30,7 +30,7 @@ export const site = {
   hoursSchema: "Mo-Fr 07:00-19:00",
 
   mcNumber: "827250",
-  usdotNumber: "[USDOT NUMBER]",
+  usdotNumber: "2404651",
   coverageArea: "Midwest & Nationwide",
   equipment: "53' Dry Vans",
 
