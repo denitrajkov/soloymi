@@ -12,10 +12,9 @@ export const site = {
 
   phone: "+1 708-512-4433",
   phoneHref: "tel:+17085124433",
-  email: "[EMAIL]",
-  // TODO: replace with the real address, e.g. "mailto:dispatch@yourdomain.com"
-  emailHref: "mailto:info@example.com",
-  driverEmail: "[DRIVER RECRUITING EMAIL]",
+  email: "contact@soloymidispatch.com",
+  emailHref: "mailto:contact@soloymidispatch.com",
+  driverEmail: "contact@soloymidispatch.com",
 
   address: {
     street: "[STREET ADDRESS]",
@@ -30,7 +29,7 @@ export const site = {
   /** Same hours in schema.org format, for structured data. */
   hoursSchema: "Mo-Fr 07:00-19:00",
 
-  mcNumber: "[MC NUMBER]",
+  mcNumber: "827250",
   usdotNumber: "[USDOT NUMBER]",
   coverageArea: "Midwest & Nationwide",
   equipment: "53' Dry Vans",
