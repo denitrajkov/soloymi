@@ -1,28 +1,48 @@
 import { NextResponse } from "next/server";
+import { site } from "@/lib/site";
 import { fileValue, formRules, validateForm, type FormType, type FormValues } from "@/lib/forms";
 
 /**
  * Receives the quote request and driver application forms (multipart form data).
  * The driver application includes a CDL photo or PDF in the `cdlFile` field.
  *
- * TODO: connect email delivery. For example, with Resend (https://resend.com):
- *   1. npm install resend
- *   2. Add RESEND_API_KEY and CONTACT_TO_EMAIL to your Vercel environment variables
- *   3. Replace the console.log below with:
- *        const resend = new Resend(process.env.RESEND_API_KEY);
- *        await resend.emails.send({
- *          from: "SOLOYMI INC Website <website@your-domain.com>",
- *          to: process.env.CONTACT_TO_EMAIL!,
- *          replyTo: values.email,
- *          subject,
- *          text: body,
- *          attachments: attachment
- *            ? [{ filename: attachment.name, content: Buffer.from(await attachment.arrayBuffer()) }]
- *            : undefined,
- *        });
- * Until then, submissions are only logged on the server (visible in Vercel → Logs) and the
- * CDL file is NOT stored anywhere.
+ * Email delivery uses Resend (https://resend.com) through its HTTP API. Set these in
+ * Vercel → Settings → Environment Variables:
+ *   RESEND_API_KEY      required, the API key from Resend
+ *   CONTACT_TO_EMAIL    optional, where submissions go (defaults to site.email)
+ *   CONTACT_FROM_EMAIL  optional, the sender; must be on a domain verified in Resend.
+ *                       Defaults to Resend's test sender, which only delivers to the email
+ *                       address the Resend account was created with.
+ * Without RESEND_API_KEY, submissions are only logged (Vercel → Logs) and the CDL file is not stored.
  */
+async function sendEmail(opts: { subject: string; text: string; replyTo?: string; attachment: File | null }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.log(`[contact] RESEND_API_KEY not set, email not sent.\n${opts.subject}\n${opts.text}`);
+    return true;
+  }
+  const attachments = opts.attachment
+    ? [{ filename: opts.attachment.name, content: Buffer.from(await opts.attachment.arrayBuffer()).toString("base64") }]
+    : undefined;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM_EMAIL || `${site.name} Website <onboarding@resend.dev>`,
+      to: [process.env.CONTACT_TO_EMAIL || site.email],
+      reply_to: opts.replyTo || undefined,
+      subject: opts.subject,
+      text: opts.text,
+      attachments,
+    }),
+  });
+  if (!res.ok) {
+    console.error(`[contact] Resend error ${res.status}: ${await res.text()}`);
+    return false;
+  }
+  return true;
+}
+
 export async function POST(request: Request) {
   let data: FormData;
   try {
@@ -71,8 +91,13 @@ export async function POST(request: Request) {
     })
     .join("\n");
 
-  // TODO: replace with real email sending (see comment above)
-  console.log(`[contact] ${subject}\n${body}${attachment ? `\n(attachment: ${attachment.size} bytes)` : ""}`);
+  const sent = await sendEmail({ subject, text: body, replyTo: values.email, attachment });
+  if (!sent) {
+    return NextResponse.json(
+      { message: `Sorry, we couldn't send your message. Please call us at ${site.phone} or email ${site.email}.` },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
