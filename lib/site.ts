@@ -5,10 +5,10 @@
 export const site = {
   name: "SOLOYMI INC",
   legalName: "SOLOYMI INC",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com", // TODO: set NEXT_PUBLIC_SITE_URL
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.soloymi.com",
   tagline: "Reliable Freight. On Time. Every Time.",
   description:
-    "SOLOYMI INC is a US trucking company providing dry van, expedited, OTR, regional, and dedicated freight services, with professional CDL drivers and a safety-first culture.",
+    "SOLOYMI INC is a US trucking company providing dry van, expedited, OTR, regional, and dedicated freight services, with professional owner operators and a safety-first culture.",
 
   phone: "+1 708-512-4433",
   phoneHref: "tel:+17085124433",
@@ -26,19 +26,20 @@ export const site = {
   },
   /** Shown on the contact page. Replace with your full address in one line for the map query. */
   addressOneLine: "[ADDRESS]",
-  hours: "[BUSINESS HOURS]",
+  hours: "Mon–Fri, 7:00 AM – 7:00 PM CT",
+  /** Same hours in schema.org format, for structured data. */
+  hoursSchema: "Mo-Fr 07:00-19:00",
 
   mcNumber: "[MC NUMBER]",
   usdotNumber: "[USDOT NUMBER]",
-  yearFounded: "[YEAR FOUNDED]",
-  fleetSize: "[FLEET SIZE]",
-  coverageArea: "[COVERAGE AREA]",
+  coverageArea: "Midwest & Nationwide",
+  equipment: "53' Dry Vans",
 
   /** Paste the "src" URL from Google Maps → Share → Embed a map. Leave empty to show the placeholder. */
   googleMapEmbedUrl: "",
 
   social: {
-    // TODO: add profile URLs or remove
+    // Add profile URLs when the accounts are ready; empty ones are skipped.
     facebook: "",
     instagram: "",
     linkedin: "",

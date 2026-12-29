@@ -1,7 +1,7 @@
 import { ArrowRight, Handshake, MessageSquare, ShieldCheck, Target, Timer } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { ContactCta, DriverBanner, FactStrip, FramedImage } from "@/components/sections";
-import { ButtonLink, Container, PageHero, PlaceholderNote, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, PageHero, SectionHeading } from "@/components/ui";
 import { images, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -43,7 +43,7 @@ export default function AboutPage() {
         image={pageHeroImages.about}
         eyebrow="About Us"
         title={<>Built on hard work and a promise kept</>}
-        intro={`${site.name} is a trucking company serving shippers and brokers across ${site.coverageArea}. We keep it simple: move freight safely, deliver on time, and communicate every step of the way.`}
+        intro={`${site.name} is a trucking company serving shippers and brokers across the Midwest and nationwide. We keep it simple: move freight safely, deliver on time, and communicate every step of the way.`}
       />
 
       {/* Story */}
@@ -53,21 +53,19 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our Story" title="From the first load to today" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-graphite">
               <p>
-                {site.name} was founded in {site.yearFounded} by [FOUNDER NAME(S)]. [Add 2–3 sentences about how and why
-                the company started: the founder&apos;s background in trucking, the first truck, and what you set out to
-                do differently.]
+                {site.name} was started by people who spent years around trucks, docks, and dispatch boards, and who
+                saw the same problems over and over: loads that went quiet after pickup, missed appointments nobody
+                warned about, and drivers treated like numbers. We set out to run a carrier that does the opposite.
               </p>
               <p>
-                Today we operate {site.fleetSize} trucks and serve customers across {site.coverageArea}. [Add a sentence
-                about the kinds of customers and freight you handle today.]
+                Today we run 53&apos; dry vans for shippers and freight brokers across the Midwest and on long-haul
+                lanes nationwide, from one-time spot loads to recurring dedicated freight. Every load gets a plan,
+                a dispatcher who knows where it is, and a driver who takes pride in delivering it right.
               </p>
               <p>
                 What hasn&apos;t changed is how we work: we answer the phone, we tell the truth about what&apos;s
                 possible, and we treat every load like it matters, because to our customers, it does.
               </p>
-            </div>
-            <div className="mt-6">
-              <PlaceholderNote>Fill in the company story above</PlaceholderNote>
             </div>
           </Reveal>
           <Reveal delay={120}>
@@ -87,7 +85,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={100} className="lg:col-span-8">
             <p className="font-display text-2xl leading-snug font-medium tracking-wide sm:text-3xl">
-              To be the carrier shippers and brokers call first, and the company drivers are proud to drive for, by
+              To be the carrier shippers and brokers call first, and the company owner operators are proud to haul for, by
               delivering every load safely, on time, and with honest communication.
             </p>
           </Reveal>

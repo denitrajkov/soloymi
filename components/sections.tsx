@@ -4,7 +4,7 @@ import { images } from "@/lib/content";
 import { site } from "@/lib/site";
 import Reveal from "./Reveal";
 import SpeedLines from "./SpeedLines";
-import { ButtonLink, Container, PlaceholderNote, SectionHeading } from "./ui";
+import { ButtonLink, Container, SectionHeading } from "./ui";
 
 /** Driver recruiting banner (home, about, safety). */
 export function DriverBanner() {
@@ -13,12 +13,12 @@ export function DriverBanner() {
       <SpeedLines className="pointer-events-none absolute inset-y-0 -left-10 h-full w-[40rem] text-white/20 max-md:hidden" flip />
       <Container className="relative flex flex-col items-start justify-between gap-8 py-14 lg:flex-row lg:items-center lg:py-16">
         <Reveal className="max-w-2xl">
-          <p className="font-display text-sm font-semibold tracking-[0.2em] text-charcoal uppercase">Now hiring CDL-A drivers</p>
+          <p className="font-display text-sm font-semibold tracking-[0.2em] text-charcoal uppercase">Now hiring owner operators</p>
           <h2 className="mt-2 text-3xl leading-tight text-charcoal sm:text-4xl">
-            Drive for a company that respects your time and your miles.
+            Haul with a carrier that respects your time and your truck.
           </h2>
           <p className="mt-3 text-lg text-charcoal/85">
-            Straight answers about pay and home time, equipment that&apos;s taken care of, and dispatchers who have your back.
+            Steady freight, straight answers about rates and settlements, and dispatchers who have your back.
           </p>
         </Reveal>
         <Reveal delay={120} className="flex flex-wrap gap-3">
@@ -26,7 +26,7 @@ export function DriverBanner() {
             Apply Now <ArrowRight className="size-5" aria-hidden />
           </ButtonLink>
           <ButtonLink href="/drivers" variant="outline">
-            Driver Benefits
+            Owner Operator Info
           </ButtonLink>
         </Reveal>
       </Container>
@@ -64,26 +64,22 @@ export function ContactCta({
 }
 
 /**
- * Testimonials. PLACEHOLDER CONTENT: replace each quote with a real, approved customer
- * or driver testimonial (with permission) before launch, or remove the section.
+ * Testimonials. Add real, approved quotes (with permission) here. While the list is empty
+ * the section is not rendered at all.
  */
-const testimonials = [
-  { quote: "[Placeholder: replace with a real testimonial from a shipper or broker.]", name: "[Customer Name]", role: "[Title, Company]" },
-  { quote: "[Placeholder: replace with a real testimonial from a shipper or broker.]", name: "[Customer Name]", role: "[Title, Company]" },
-  { quote: "[Placeholder: replace with a real testimonial from one of your drivers.]", name: "[Driver Name]", role: "CDL-A Driver" },
-];
+const testimonials: { quote: string; name: string; role: string }[] = [];
 
 export function Testimonials() {
+  if (testimonials.length === 0) return null;
   return (
     <section className="bg-mist py-20 lg:py-24">
       <Container>
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading eyebrow="Testimonials" title="What our partners say" />
-          <PlaceholderNote>Placeholder content, replace before launch</PlaceholderNote>
         </div>
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <Reveal as="li" key={i} delay={i * 100} className="flex flex-col rounded-lg border border-dashed border-graphite/30 bg-white p-7">
+            <Reveal as="li" key={i} delay={i * 100} className="flex flex-col rounded-lg border border-black/10 bg-white p-7">
               <Quote className="size-8 text-brand" aria-hidden />
               <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-graphite italic">{t.quote}</blockquote>
               <p className="mt-6 font-display text-lg font-semibold tracking-wide uppercase">{t.name}</p>
@@ -122,12 +118,12 @@ export function FramedImage({
   );
 }
 
-/** Company facts with placeholders: never invent these numbers. */
+/** Company facts pulled from lib/site.ts: never invent these numbers. */
 export function FactStrip() {
   const facts = [
-    { value: site.yearFounded, label: "Year founded" },
-    { value: site.fleetSize, label: "Trucks in our fleet" },
+    { value: site.equipment, label: "Equipment" },
     { value: site.coverageArea, label: "Service area" },
+    { value: site.mcNumber, label: "MC number" },
     { value: site.usdotNumber, label: "USDOT number" },
   ];
   return (

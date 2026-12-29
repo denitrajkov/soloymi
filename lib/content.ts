@@ -105,7 +105,7 @@ export const services: Service[] = [
     description:
       "Our core service. Enclosed dry van trailers keep general freight protected from weather and road debris from pickup to delivery. We handle palletized, boxed, and floor-loaded freight, with drivers who secure every load properly.",
     points: [
-      "Trailer type: [TRAILER SPECS, e.g. 53' dry van]",
+      "Trailer type: 53' enclosed dry van",
       "Full truckload (FTL) shipments",
       "Load securement checked before departure",
       "Clear appointment scheduling and updates",
@@ -120,7 +120,7 @@ export const services: Service[] = [
       "When a shipment can't wait, we plan the route, driver hours, and timing around your deadline. You get frequent status updates and a single point of contact until the load is delivered.",
     points: [
       "Priority dispatch for time-sensitive freight",
-      "Team or solo options: [CONFIRM AVAILABILITY]",
+      "Pickup availability checked before we commit to a deadline",
       "Proactive updates at every milestone",
       "One dispatcher from booking to delivery",
     ],
@@ -136,7 +136,7 @@ export const services: Service[] = [
       "Multi-state and cross-country lanes",
       "Hours-of-Service compliant trip planning",
       "Pickup, in-transit, and delivery updates",
-      "Lanes served: [OTR LANES / STATES]",
+      "Long-haul lanes across the lower 48 states",
     ],
   },
   {
@@ -145,9 +145,9 @@ export const services: Service[] = [
     icon: MapPinned,
     summary: "Reliable regional runs that keep your supply chain moving close to home.",
     description:
-      "Regional service for shorter, repeat runs within [REGION]. Shorter transit times and drivers who know the area mean fewer surprises at the dock.",
+      "Regional service for shorter, repeat runs across the Midwest. Shorter transit times and drivers who know the area mean fewer surprises at the dock.",
     points: [
-      "Region served: [REGION]",
+      "Region served: Illinois and the greater Midwest",
       "Efficient short- and mid-haul runs",
       "Drivers familiar with local facilities",
       "Flexible pickup scheduling",

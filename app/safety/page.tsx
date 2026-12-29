@@ -149,7 +149,7 @@ export default function SafetyPage() {
             </ul>
             <p className="mt-5 flex items-center gap-2 text-sm text-white/70">
               <ShieldCheck className="size-4 text-brand" aria-hidden />
-              Insurance: [INSURANCE COVERAGE DETAILS]. Certificates of insurance available on request.
+              Fully insured carrier. Certificates of insurance available on request.
             </p>
           </Reveal>
         </Container>

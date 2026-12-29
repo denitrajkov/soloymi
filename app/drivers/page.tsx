@@ -13,43 +13,43 @@ import {
 import DriverApplicationForm from "@/components/forms/DriverApplicationForm";
 import Reveal from "@/components/Reveal";
 import { FramedImage, Testimonials } from "@/components/sections";
-import { ButtonLink, Container, PageHero, PlaceholderNote, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, PageHero, SectionHeading } from "@/components/ui";
 import { images, pageHeroImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "CDL-A Truck Driver Jobs",
+  title: "Owner Operator Trucking Jobs",
   description:
-    "Now hiring CDL-A truck drivers. See SOLOYMI INC driver benefits and requirements, and apply online in a few minutes.",
+    "Now hiring owner operators. See what SOLOYMI INC offers owner operators, the requirements, and apply online in a few minutes.",
   path: "/drivers",
 });
 
 const benefits = [
   {
     icon: CircleDollarSign,
-    title: "Competitive Pay",
-    text: "[PAY STRUCTURE, e.g. cents per mile / percentage / weekly salary]. Paid [PAY FREQUENCY], with no surprises on your settlement.",
+    title: "Clear Rates & Settlements",
+    text: "Before you haul, recruiting walks you through the lane rate, how pay is calculated, which deductions apply, and when settlements go out. No surprises.",
   },
   {
     icon: Home,
     title: "Home Time",
-    text: "[HOME TIME POLICY, e.g. home every weekend / X days out, Y days home]. We plan around your time at home.",
+    text: "Local, regional, and OTR runs depending on freight in your area. Tell us how often you want to be home and we plan around it.",
   },
   {
     icon: Truck,
-    title: "Well-Maintained Equipment",
-    text: "[TRUCK MAKES / MODEL YEARS]. Preventive maintenance and quick repairs keep you rolling safely.",
+    title: "Your Truck, Steady Freight",
+    text: "Bring your truck and we keep it loaded with 53' dry van freight from shippers and brokers we work with every week.",
   },
   {
     icon: CalendarClock,
     title: "Consistent Miles",
-    text: "Steady freight and planned loads, so you can count on your weekly miles. [AVERAGE WEEKLY MILES, if you want to share it].",
+    text: "Loads are planned ahead so you spend your time moving, not sitting and waiting for the next dispatch.",
   },
   {
     icon: HeartPulse,
-    title: "Benefits",
-    text: "[BENEFITS OFFERED, e.g. health insurance, paid time off, referral bonus]. Remove or update this card to match your package.",
+    title: "Safety Comes First",
+    text: "We never push you to run tired or cut corners. Hours-of-Service compliance and your safety come before any delivery time.",
   },
   {
     icon: Users,
@@ -59,13 +59,13 @@ const benefits = [
 ];
 
 const requirements = [
+  "Your own truck, in safe working order",
   "Valid Class A Commercial Driver's License (CDL-A)",
-  "At least [MINIMUM EXPERIENCE] of verifiable CDL-A driving experience",
-  "Minimum age: [MINIMUM AGE] (21+ required for interstate driving)",
-  "Safe driving record: [MVR REQUIREMENTS]",
+  "At least 2 years of verifiable CDL-A driving experience",
+  "At least 21 years old (required for interstate driving)",
+  "Safe driving record with no major violations",
   "Current DOT medical card",
   "Able to pass a DOT pre-employment drug screen",
-  "[ADDITIONAL REQUIREMENTS, e.g. endorsements, TWIC, or none]",
 ];
 
 export default function DriversPage() {
@@ -73,9 +73,9 @@ export default function DriversPage() {
     <>
       <PageHero
         image={pageHeroImages.drivers}
-        eyebrow="Careers · Now Hiring"
+        eyebrow="Owner Operators · Now Hiring"
         title="Drive with SOLOYMI INC"
-        intro="We're looking for safe, professional CDL-A drivers who take pride in their work. In return, you get honest pay, respect, and a team that has your back on the road."
+        intro="We're looking for safe, professional owner operators who take pride in their work. In return, you get steady freight, straight answers about rates and settlements, and a dispatch team that has your back."
       >
         <ButtonLink href="#apply">
           Apply Now <ArrowDown className="size-5" aria-hidden />
@@ -94,7 +94,6 @@ export default function DriversPage() {
               title="What you can expect"
               intro="Clear expectations from day one, and we keep our word."
             />
-            <PlaceholderNote>Fill in pay, home time & benefits</PlaceholderNote>
           </div>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b, i) => (
@@ -132,7 +131,7 @@ export default function DriversPage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-graphite">
-              All offers are subject to a background check, MVR review, and DOT-required pre-employment screening.
+              All owner operators are subject to a background check, MVR review, and DOT-required screening. Ask recruiting about equipment requirements.
             </p>
           </Reveal>
         </Container>
@@ -145,7 +144,7 @@ export default function DriversPage() {
             <SectionHeading
               eyebrow="Apply Now"
               title="Start your application"
-              intro="Takes about two minutes. A recruiter will follow up to talk through the job and next steps."
+              intro="Takes about two minutes. If it looks like a match, recruiting will call you to talk through routes, equipment, and onboarding."
             />
             <div className="mt-8 space-y-4 rounded-lg bg-charcoal p-7 text-white">
               <p className="font-display text-lg font-semibold tracking-wider uppercase">Prefer to talk?</p>

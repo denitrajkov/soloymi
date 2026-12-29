@@ -26,7 +26,7 @@ export default function Footer() {
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
               Dependable truckload capacity for shippers and brokers, and a respectful,
-              professional place to drive for CDL-A drivers.
+              professional carrier for owner operators to haul with.
             </p>
             <dl className="mt-6 space-y-1 text-sm">
               <div className="flex gap-2">

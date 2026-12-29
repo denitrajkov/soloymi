@@ -9,7 +9,7 @@ export default function DriverApplicationForm() {
       type="driver"
       submitLabel="Submit Application"
       successTitle="Application received"
-      successText="Thanks for your interest in driving with SOLOYMI INC. A member of our recruiting team will review your information and contact you."
+      successText="Thanks for your interest in hauling with SOLOYMI INC as an owner operator. A member of our recruiting team will review your information and contact you."
     >
       <TextField name="firstName" label="First name" autoComplete="given-name" />
       <TextField name="lastName" label="Last name" autoComplete="family-name" />

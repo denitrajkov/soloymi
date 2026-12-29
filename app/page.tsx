@@ -4,7 +4,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SpeedLines from "@/components/SpeedLines";
 import { ContactCta, DriverBanner, FactStrip, Testimonials } from "@/components/sections";
-import { ButtonLink, Container, Eyebrow, PlaceholderNote, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { homeHeroImage, images, services, whyUs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -153,13 +153,14 @@ export default function HomePage() {
               title="Where we run"
               intro={
                 <>
-                  We haul freight throughout <strong className="text-charcoal">{site.coverageArea}</strong>. Have a lane
+                  We run regional freight across <strong className="text-charcoal">the Midwest</strong> and long-haul
+                  lanes <strong className="text-charcoal">nationwide</strong>. Have a lane
                   that isn&apos;t listed? Ask us. If we can&apos;t cover it well, we&apos;ll tell you up front.
                 </>
               }
             />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {["[PRIMARY REGION / LANE 1]", "[PRIMARY REGION / LANE 2]", "[PRIMARY REGION / LANE 3]", "[PRIMARY REGION / LANE 4]"].map(
+              {["Chicago & Northern Illinois", "Midwest regional lanes", "Long-haul OTR, coast to coast", "Dedicated recurring lanes"].map(
                 (lane) => (
                   <li key={lane} className="flex items-center gap-3 rounded-md bg-mist px-4 py-3 font-medium">
                     <MapPin className="size-5 shrink-0 text-brand-dark" aria-hidden />
@@ -175,9 +176,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6">
-              <PlaceholderNote>Replace lanes and map with your real service area</PlaceholderNote>
-            </div>
           </Reveal>
           <Reveal delay={120}>
             <Image

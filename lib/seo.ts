@@ -53,7 +53,6 @@ export function organizationJsonLd() {
         logo: `${site.url}/images/brand/logo-color.png`,
         email: site.email,
         telephone: site.phone,
-        foundingDate: site.yearFounded,
         address,
         ...(sameAs.length ? { sameAs } : {}),
         // TODO: confirm identifiers once MC / USDOT numbers are filled in
@@ -73,7 +72,7 @@ export function organizationJsonLd() {
         email: site.email,
         address,
         areaServed: site.coverageArea,
-        openingHours: site.hours, // TODO: use schema format, e.g. "Mo-Fr 08:00-18:00"
+        openingHours: site.hoursSchema,
         parentOrganization: { "@id": `${site.url}/#organization` },
       },
     ],
