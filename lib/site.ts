@@ -10,9 +10,8 @@ export const site = {
   description:
     "SOLOYMI INC is a US trucking company providing dry van, expedited, OTR, regional, and dedicated freight services, with professional CDL drivers and a safety-first culture.",
 
-  phone: "[PHONE]",
-  // TODO: replace with the real number in E.164 format, e.g. "+15555550123"
-  phoneHref: "tel:+10000000000",
+  phone: "+1 708-512-4433",
+  phoneHref: "tel:+17085124433",
   email: "[EMAIL]",
   // TODO: replace with the real address, e.g. "mailto:dispatch@yourdomain.com"
   emailHref: "mailto:info@example.com",
