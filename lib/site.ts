@@ -17,14 +17,14 @@ export const site = {
   driverEmail: "contact@soloymidispatch.com",
 
   address: {
-    street: "[STREET ADDRESS]",
-    city: "[CITY]",
-    state: "[STATE]",
-    zip: "[ZIP]",
+    street: "15750 S Bell Rd",
+    city: "Homer Glen",
+    state: "IL",
+    zip: "60491",
     country: "US",
   },
   /** Shown on the contact page. Replace with your full address in one line for the map query. */
-  addressOneLine: "[ADDRESS]",
+  addressOneLine: "15750 S Bell Rd, Homer Glen, IL 60491",
   hours: "Mon–Fri, 7:00 AM – 7:00 PM CT",
   /** Same hours in schema.org format, for structured data. */
   hoursSchema: "Mo-Fr 07:00-19:00",
@@ -35,7 +35,7 @@ export const site = {
   equipment: "53' Dry Vans",
 
   /** Paste the "src" URL from Google Maps → Share → Embed a map. Leave empty to show the placeholder. */
-  googleMapEmbedUrl: "",
+  googleMapEmbedUrl: "https://www.google.com/maps?q=15750+S+Bell+Rd,+Homer+Glen,+IL+60491&output=embed",
 
   social: {
     // Add profile URLs when the accounts are ready; empty ones are skipped.
